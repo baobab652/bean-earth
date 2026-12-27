@@ -537,8 +537,7 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
   <div class="alien" style="right:0;transform:scale(.8);transform-origin:bottom"><div class="head"><i class="eye"></i><i class="eye"></i><i class="cheek left"></i><i class="cheek right"></i></div><div class="bodyalien"></div></div>
 
   <div class="wrap hero-copy">
-    <div class="mono" style="font-size:10px;letter-spacing:2px;color:#c7d3bd">지구 농업 연구부 제 1 재배소</div>
-    <h1 class="gungsuh pink">지구형 생명체<br>키우기 프로젝트</h1>
+        <h1 class="gungsuh pink">지구형 생명체<br>키우기 프로젝트</h1>
     <p>공식적 명칭 : 콩 (관리 번호 : BEAN-001)<br>지구 농업 연구부 제 1 재배소</p>
   </div>
 </div>
@@ -595,7 +594,7 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
       <table class="ws-table">
         <tr>
           <td colspan="4" style="text-align:center;font-size:11px;background:#f7f7f2">
-            지구 농업 연구부 제 1 재배소 / 담당자 : <b>박이빈 (위장명)</b>
+            지구 농업 연구부 제 1 재배소　/　담당자 : <b>박이빈 (위장명)</b>
           </td>
         </tr>
         <tr>
@@ -683,7 +682,7 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
     </a>
   </section>
 
-  <!-- (6) 하단 응원단 -->
+  <!-- (6) 하단 응원단 (공룡 일동 정면 + 깃발 든 외계인 + 치즈고양이 1마리 & 옆 깃발) -->
   <div class="cheer-section">
     <div class="cheer-squad">
       <button type="button" id="trexBtn" class="squad-member trex-btn" aria-label="공룡일동은 당신의 지구정복을 응원합니다.">
@@ -701,6 +700,7 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
           </defs>
           <ellipse cx="110" cy="242" rx="52" ry="7" fill="#000" opacity="0.4"/>
           <g class="trex-body">
+            <!-- 깃발대를 오른쪽 가장자리로 이동하고, 깃발을 위로 높여 머리와 여유 공간 확보 -->
             <line x1="196" y1="14" x2="196" y2="178" stroke="#dcd9cf" stroke-width="4" stroke-linecap="round"/>
             <circle cx="196" cy="12" r="4" fill="#ebe8df"/>
             <path d="M18 16 Q107 26 196 16 L192 82 Q107 90 22 82 Z" fill="#fcfbf7" stroke="#c7c2b4" stroke-width="1.8"/>
@@ -852,17 +852,6 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
 </div>
 
 <script type="module">
-const __app_id = "bean-earth";
-const __firebase_config = JSON.stringify({
-  apiKey: "AIzaSyBF31fpF9A_5mG1M944pqKMm7QQLtRgPaY",
-  authDomain: "bean-earth.firebaseapp.com",
-  projectId: "bean-earth",
-  storageBucket: "bean-earth.firebasestorage.app",
-  messagingSenderId: "712861450406",
-  appId: "1:712861450406:web:47a4be4d52fcf391c33467",
-  measurementId: "G-5MB3FJFTG8"
-});
-
 const $ = (s) => document.querySelector(s);
 
 const LOCAL_KEY = "bean_earth_project_v2";
@@ -888,7 +877,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
 }
 
-/* 로컬 폴백 로드/저장 (PIN은 기기별 localStorage에만 보관) */
+/* 로컬 폴백 로드/저장 */
 function loadLocal() {
   try {
     const raw = localStorage.getItem(LOCAL_KEY);
@@ -979,7 +968,6 @@ async function initStorage() {
   }
 }
 
-/* Firestore에는 adminPin을 저장하지 않음 */
 async function persistData() {
   saveLocal();
   if (!useCloud || !cloudDocRef || !currentUser || !window.__beanSetDoc) {
@@ -1147,7 +1135,8 @@ function render() {
   const q = searchQuery.trim().toLowerCase();
   const visible = tasks
     .map((t, idx) => ({ t, idx }))
-    .filter(({ t }) => !q || String(t.name).toLowerCase().includes(q));
+    .filter(({ t }) => !q || String(t.name).toLowerCase().includes(q))
+    .sort((a, b) => Number(Boolean(a.t.done)) - Number(Boolean(b.t.done)) || a.idx - b.idx);
 
   const listEl = $("#tasks");
   listEl.innerHTML = "";
@@ -1447,26 +1436,6 @@ $("#capture").onclick = () => {
   }
 };
 
-$("#downloadlatest").onclick = () => {
-  if (!latestImage) return;
-  downloadDataUrl(latestImage, `콩-관찰일지-${new Date().toLocaleDateString("ko-KR")}.png`);
-};
-
-$("#prevpage").onclick = () => {
-  if (archivePage > 0) {
-    archivePage--;
-    renderArchive();
-  }
-};
-
-$("#nextpage").onclick = () => {
-  const pages = Math.max(1, Math.ceil(archive.length / 9));
-  if (archivePage < pages - 1) {
-    archivePage++;
-    renderArchive();
-  }
-};
-
 /* 이미지 확대 모달 닫기 */
 $("#imgModalClose").onclick = () => $("#imgModal").classList.add("hidden");
 $("#imgModal").onclick = (e) => { if (e.target === $("#imgModal")) $("#imgModal").classList.add("hidden"); };
@@ -1514,7 +1483,7 @@ bindCheer($("#cheerBtn"), "waving", 1750);
 bindCheer($("#trexBtn"), "cheering", 1550);
 bindCheer($("#catsBtn"), "cheering", 1500);
 
-/* 관리자 PIN 모달 전환 (로컬 전용 저장) */
+/* 관리자 PIN 모달 전환 */
 function openAdminModal() {
   const modal = $("#modal");
   const desc = $("#modalDesc");
@@ -1529,9 +1498,9 @@ function openAdminModal() {
   if (isAdmin) {
     desc.textContent = "현재 관리자 편집 모드가 켜져 있습니다. 비밀번호를 다시 확인하거나 열람 모드로 전환할 수 있습니다.";
   } else if (savedPin) {
-    desc.textContent = "이 기기에 저장된 관리자 비밀번호(PIN)를 입력하면 편집 모드로 전환됩니다.";
+    desc.textContent = "관리자 비밀번호(PIN)를 입력하면 편집 모드로 전환됩니다.";
   } else {
-    desc.textContent = "처음 설정입니다. 이 기기에서 사용할 관리자 비밀번호(PIN, 4자리 이상)를 입력하세요.";
+    desc.textContent = "처음 설정입니다. 사용할 관리자 비밀번호(PIN, 4자리 이상)를 입력하세요.";
   }
 
   modal.classList.remove("hidden");
@@ -1568,11 +1537,11 @@ async function submitPin() {
 
   if (!savedPin) {
     savedPin = val;
-    saveLocal(savedPin);
     isAdmin = true;
     closeAdminModal();
     render();
-    showToast("이 기기에 관리자 PIN이 저장되고 편집 모드로 전환되었습니다.");
+    await persistData(savedPin);
+    showToast("관리자 PIN이 설정되고 편집 모드로 전환되었습니다.");
     return;
   }
 
