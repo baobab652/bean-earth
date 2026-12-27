@@ -434,6 +434,8 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
   .alien:nth-of-type(3){display:none}
   .archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ws-photo-body{flex-direction:column;gap:10px}
+  #civView{grid-template-columns:minmax(0,1fr)!important}
+  #civYtBox{max-width:180px!important;justify-self:start!important}
   .ws-mini-plantbox{width:100%;max-width:210px}
   .cheer-squad{flex-wrap:nowrap;align-items:flex-end;justify-content:center;gap:4px;width:100%;max-width:100%}
   .cheer-trigger{flex:1.45 1 0;min-width:0;max-width:46%;width:auto}
@@ -636,29 +638,21 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
         <div id="wsNotes" class="ws-notes"></div>
       </div>
     </div>
+    <div style="max-width:500px;margin:12px auto 0">
+      <button id="capture" class="btn-main" style="width:100%">▣ 관찰 일지 발행하기</button>
+    </div>
   </section>
 
-  <!-- (4) 관찰 일지 발행 & ARCHIVE -->
+  <!-- (4) ARCHIVE -->
   <section>
-    <div class="label">기록 보관실</div>
-    <h2 class="gungsuh" style="font-size:25px;margin:8px 0">관찰 일지 발행</h2>
-    <p style="font-size:12px;color:#9da898;line-height:1.8;margin:0 0 12px">현재 콩의 모습과 성장 수치, 완료한 활동을 흰 종이 연구 보고서 이미지(PNG)로 발행하고 즉시 저장합니다.</p>
-    <button id="capture" class="btn-main" style="width:100%">▣ 관찰 일지 발행하기</button>
-    <div id="latest" class="hidden panel">
-      <img id="latestimg" alt="최근 발행 관찰 일지" style="width:100%;display:block;border-radius:3px">
-      <button id="downloadlatest" class="btn-main" style="width:100%;margin-top:10px">이미지 저장하기 ↓</button>
+    <div class="label">ARCHIVE / 과거 관찰 기록</div>
+    <div id="archive" class="archive" style="margin-top:14px"></div>
+    <div class="pagebar">
+      <button id="prevpage">← 이전</button>
+      <span id="pageinfo" class="label">1 / 1</span>
+      <button id="nextpage">다음 →</button>
     </div>
-
-    <div style="margin-top:26px">
-      <div class="label">ARCHIVE / 과거 관찰 기록</div>
-      <div id="archive" class="archive" style="margin-top:14px"></div>
-      <div class="pagebar">
-        <button id="prevpage">← 이전</button>
-        <span id="pageinfo" class="label">1 / 1</span>
-        <button id="nextpage">다음 →</button>
-      </div>
-      <p id="noarchive" style="text-align:center;color:#859184;font-size:12px;padding:18px 0">아직 발행된 기록이 없습니다.</p>
-    </div>
+    <p id="noarchive" style="text-align:center;color:#859184;font-size:12px;padding:18px 0">아직 발행된 기록이 없습니다.</p>
   </section>
 
   <!-- (5) 관련 부처 / 지구 연락망 -->
@@ -813,6 +807,38 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
     </div>
   </div>
 
+  <!-- (7) 외계인 문명 탐사 일지 -->
+  <section class="panel" id="civLogPanel">
+    <div class="row" style="align-items:center">
+      <div class="label">외계인 문명 탐사 일지 / 오늘의 지구 수집</div>
+      <button id="civEditBtn" type="button" class="small">수정</button>
+    </div>
+    <div id="civView" style="margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;align-items:center">
+      <div style="font-size:12.5px;line-height:1.95;color:#d6decb">
+        <div>· 지구 도서 포획 : <span id="civBookText">아직 기록 없음</span></div>
+        <div>· 지구 음파 수집 : <span id="civSongText">아직 기록 없음</span></div>
+        <div>· 지구 문장 채집 : <span id="civQuoteText">아직 기록 없음</span></div>
+        <div id="civYtLinkWrap" class="hidden" style="margin-top:4px">
+          <a id="civYtLink" href="#" target="_blank" rel="noopener noreferrer" class="label" style="color:#ff8cd0;text-decoration:none">유튜브에서 바로 열기 ↗</a>
+        </div>
+      </div>
+      <div id="civYtBox" style="width:100%;max-width:210px;aspect-ratio:16/9;background:#0a110d;border:1px solid #485b48;border-radius:4px;overflow:hidden;display:grid;place-items:center;justify-self:end">
+        <span id="civYtEmpty" class="label" style="padding:6px;text-align:center">등록된 음파 영상 없음</span>
+        <iframe id="civYtFrame" title="지구 음파 수집 재생기" style="display:none;width:100%;height:100%;border:0" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <form id="civForm" class="hidden" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+      <input id="civBookInput" type="text" placeholder="오늘 발견한 지구 책 한 줄 (예: 『어린 왕자』 - 별 하나짜리 행성 매뉴얼)">
+      <input id="civSongInput" type="text" placeholder="오늘 수집한 지구 노래 한 줄 (예: Lamp - 몽환적인 지구인 주파수)">
+      <input id="civQuoteInput" type="text" placeholder="오늘 채집한 한 줄 명언 (예: 생각보다 지구는 꽤 뻔뻔하다)">
+      <input id="civYtInput" type="text" placeholder="유튜브 링크 또는 영상 ID (넣으면 오른쪽 네모에서 자동 재생)">
+      <div class="row" style="justify-content:flex-end;gap:8px">
+        <button id="civCancelBtn" type="button" class="small">취소</button>
+        <button type="submit" class="btn-main">기록 저장</button>
+      </div>
+    </form>
+  </section>
+
   <footer>
     지구 농업 연구부 · 공식 관리 자료<br>
     <button id="adminBtn" class="small" style="margin-top:8px">관리자 설정</button>
@@ -869,6 +895,12 @@ const PIN_KEY = "bean_earth_pin_v2";
 
 let tasks = [];
 let archive = [];
+let civLog = {
+  book: "『지구인 안내서』 — 2족 보행 생물의 커피 의존도 보고서",
+  song: "카세트 테이프 #04 — 밤공기 진동수 일치 확인",
+  quote: "아직은 인간인 척하는 중이지만, 토양은 합격.",
+  ytUrl: ""
+};
 let savedPin = "";
 let isAdmin = false;
 let latestImage = "";
@@ -895,6 +927,14 @@ function loadLocal() {
       const data = JSON.parse(raw);
       tasks = Array.isArray(data.tasks) ? data.tasks : [];
       archive = Array.isArray(data.archive) ? data.archive : [];
+      if (data.civLog && typeof data.civLog === "object") {
+        civLog = {
+          book: String(data.civLog.book ?? civLog.book),
+          song: String(data.civLog.song ?? civLog.song),
+          quote: String(data.civLog.quote ?? civLog.quote),
+          ytUrl: String(data.civLog.ytUrl ?? civLog.ytUrl ?? "")
+        };
+      }
     }
     savedPin = localStorage.getItem(PIN_KEY) || "";
   } catch (e) {
@@ -904,7 +944,7 @@ function loadLocal() {
 
 function saveLocal(nextPin = savedPin) {
   try {
-    localStorage.setItem(LOCAL_KEY, JSON.stringify({ tasks, archive }));
+    localStorage.setItem(LOCAL_KEY, JSON.stringify({ tasks, archive, civLog }));
     if (nextPin) localStorage.setItem(PIN_KEY, nextPin);
   } catch (e) {
     console.warn("localStorage save failed:", e);
@@ -960,6 +1000,14 @@ async function initStorage() {
           const data = snap.data() || {};
           tasks = Array.isArray(data.tasks) ? data.tasks : [];
           archive = Array.isArray(data.archive) ? data.archive : [];
+          if (data.civLog && typeof data.civLog === "object") {
+            civLog = {
+              book: String(data.civLog.book ?? civLog.book),
+              song: String(data.civLog.song ?? civLog.song),
+              quote: String(data.civLog.quote ?? civLog.quote),
+              ytUrl: String(data.civLog.ytUrl ?? civLog.ytUrl ?? "")
+            };
+          }
           saveLocal();
         }
         statusEl.textContent = isAdmin
@@ -990,6 +1038,7 @@ async function persistData() {
     await window.__beanSetDoc(cloudDocRef, {
       tasks,
       archive,
+      civLog,
       updatedAt: Date.now()
     });
     statusEl.textContent = "● 실시간 저장 완료 (모든 방문자 동기화됨)";
@@ -1200,6 +1249,7 @@ function render() {
 
   drawPlantInto($("#stem"), $("#leaves"), $("#pods"), done);
   drawPlantInto($("#miniStem"), $("#miniLeaves"), $("#miniPods"), done);
+  renderCivLog();
   renderArchive();
 }
 
@@ -1240,26 +1290,31 @@ function renderArchive() {
     actions.className = "row";
     actions.style.marginTop = "6px";
 
+    const safeDate = String(item.date || "기록").replace(/[^0-9가-힣a-zA-Z_-]/g, "-");
     const dlBtn = document.createElement("button");
     dlBtn.type = "button";
     dlBtn.className = "small";
-    dlBtn.textContent = "저장 ↓";
-    dlBtn.onclick = () => downloadDataUrl(item.image, `콩-관찰일지-${item.date}.png`);
+    dlBtn.textContent = "PNG 저장 ↓";
+    dlBtn.onclick = () => downloadDataUrl(item.image, `콩-관찰일지-${safeDate}.png`);
     actions.append(dlBtn);
 
-    if (isAdmin) {
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "small";
-      delBtn.style.color = "#ff85c7";
-      delBtn.textContent = "삭제";
-      delBtn.onclick = () => {
-        archive.splice(realIdx, 1);
-        renderArchive();
-        persistData();
-      };
-      actions.append(delBtn);
-    }
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "small";
+    delBtn.style.color = "#ff85c7";
+    delBtn.textContent = "×";
+    delBtn.title = "삭제";
+    delBtn.setAttribute("aria-label", "삭제");
+    delBtn.onclick = () => {
+      if (!isAdmin) {
+        showToast("열람 전용 모드입니다. 하단 '관리자 설정'에서 편집 권한을 열어주세요.");
+        return;
+      }
+      archive.splice(realIdx, 1);
+      renderArchive();
+      persistData();
+    };
+    actions.append(delBtn);
 
     card.append(img, dateEl, infoEl, actions);
     grid.append(card);
@@ -1268,40 +1323,59 @@ function renderArchive() {
   $("#pageinfo").textContent = `${archivePage + 1} / ${pages}`;
   $("#prevpage").disabled = archivePage === 0;
   $("#nextpage").disabled = archivePage >= pages - 1;
+  $("#prevpage").onclick = () => {
+    if (archivePage > 0) {
+      archivePage -= 1;
+      renderArchive();
+    }
+  };
+  $("#nextpage").onclick = () => {
+    if (archivePage < pages - 1) {
+      archivePage += 1;
+      renderArchive();
+    }
+  };
 }
 
 /* 안전한 Blob 기반 PNG 다운로드 */
-function downloadDataUrl(url, filename) {
+async function downloadDataUrl(url, filename) {
   if (!url) return;
+  const pngName = filename.toLowerCase().endsWith(".png") ? filename : `${filename}.png`;
   try {
-    let href = url;
-    let shouldRevoke = false;
-    if (url.startsWith("data:")) {
-      const parts = url.split(",");
-      const mimeMatch = parts[0].match(/:(.*?);/);
-      const mime = mimeMatch ? mimeMatch[1] : "image/png";
-      const binary = atob(parts[1]);
-      const len = binary.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
-      const blob = new Blob([bytes], { type: mime });
-      href = URL.createObjectURL(blob);
-      shouldRevoke = true;
+    let blob;
+    if (url.startsWith("data:image/png")) {
+      const base64 = url.split(",")[1] || "";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      blob = new Blob([bytes], { type: "image/png" });
+    } else {
+      const res = await fetch(url);
+      const srcBlob = await res.blob();
+      const bitmap = await createImageBitmap(srcBlob);
+      const canvas = document.createElement("canvas");
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0);
+      blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     }
+    if (!blob) throw new Error("PNG blob creation failed");
+    const href = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = href;
-    a.download = filename;
+    a.download = pngName;
     a.rel = "noopener";
     document.body.appendChild(a);
     a.click();
     a.remove();
-    if (shouldRevoke) setTimeout(() => URL.revokeObjectURL(href), 1500);
-    showToast("사진 저장을 시작했습니다.");
+    setTimeout(() => URL.revokeObjectURL(href), 1500);
+    showToast("PNG 파일 저장을 시작했습니다.");
   } catch (e) {
-    console.error("Download failed:", e);
+    console.error("PNG download failed:", e);
     const a = document.createElement("a");
     a.href = url;
-    a.download = filename;
+    a.download = pngName;
     a.click();
   }
 }
@@ -1433,12 +1507,8 @@ $("#capture").onclick = () => {
   const date = new Date().toLocaleDateString("ko-KR");
   archive.unshift({ image, date, height: (done * 0.1).toFixed(1), done });
   archivePage = 0;
-  latestImage = image;
-  $("#latestimg").src = image;
-  $("#latest").classList.remove("hidden");
-  $("#latest").scrollIntoView({ behavior: "smooth", block: "nearest" });
   renderArchive();
-  downloadDataUrl(image, `콩-관찰일지-${date}.png`);
+  showToast("관찰 일지가 ARCHIVE에 발행되었습니다.");
   if (isAdmin) {
     persistData();
   } else {
@@ -1573,6 +1643,94 @@ $("#pinInput").addEventListener("keydown", (e) => {
     submitPin();
   }
 });
+
+function extractYouTubeId(input) {
+  const raw = String(input || "").trim();
+  if (!raw) return "";
+  if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+  const m = raw.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/|\/watch\?.*v=)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+function renderCivLog() {
+  $("#civBookText").textContent = civLog.book || "아직 기록 없음";
+  $("#civSongText").textContent = civLog.song || "아직 기록 없음";
+  $("#civQuoteText").textContent = civLog.quote || "아직 기록 없음";
+
+  const ytId = extractYouTubeId(civLog.ytUrl);
+  const frame = $("#civYtFrame");
+  const empty = $("#civYtEmpty");
+  const linkWrap = $("#civYtLinkWrap");
+  const linkEl = $("#civYtLink");
+
+  if (ytId) {
+    const nextSrc = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&playsinline=1&rel=0`;
+    if (frame.dataset.ytId !== ytId) {
+      frame.dataset.ytId = ytId;
+      frame.src = nextSrc;
+    }
+    frame.style.display = "block";
+    empty.style.display = "none";
+    linkEl.href = `https://youtu.be/${ytId}`;
+    linkWrap.classList.remove("hidden");
+  } else {
+    frame.dataset.ytId = "";
+    frame.removeAttribute("src");
+    frame.style.display = "none";
+    empty.style.display = "block";
+    linkWrap.classList.add("hidden");
+  }
+
+  $("#civEditBtn").style.display = isAdmin ? "inline-block" : "none";
+  if (!isAdmin) {
+    $("#civForm").classList.add("hidden");
+    $("#civView").classList.remove("hidden");
+  }
+}
+
+$("#civEditBtn").onclick = () => {
+  if (!isAdmin) {
+    showToast("열람 전용 모드입니다. 하단 '관리자 설정'에서 편집 권한을 열어주세요.");
+    return;
+  }
+  $("#civBookInput").value = civLog.book || "";
+  $("#civSongInput").value = civLog.song || "";
+  $("#civQuoteInput").value = civLog.quote || "";
+  $("#civYtInput").value = civLog.ytUrl || "";
+  $("#civView").classList.add("hidden");
+  $("#civForm").classList.remove("hidden");
+  $("#civBookInput").focus();
+};
+
+$("#civCancelBtn").onclick = () => {
+  $("#civForm").classList.add("hidden");
+  $("#civView").classList.remove("hidden");
+};
+
+$("#civForm").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!isAdmin) {
+    showToast("열람 전용 모드입니다. 하단 '관리자 설정'에서 편집 권한을 열어주세요.");
+    return;
+  }
+  const ytRaw = $("#civYtInput").value.trim();
+  const ytId = extractYouTubeId(ytRaw);
+  if (ytRaw && !ytId) {
+    showToast("올바른 유튜브 링크나 11자리 영상 ID를 입력해 주세요.");
+    return;
+  }
+  civLog = {
+    book: $("#civBookInput").value.trim() || "기록 없음",
+    song: $("#civSongInput").value.trim() || "기록 없음",
+    quote: $("#civQuoteInput").value.trim() || "기록 없음",
+    ytUrl: ytId ? `https://www.youtube.com/watch?v=${ytId}` : ""
+  };
+  renderCivLog();
+  $("#civForm").classList.add("hidden");
+  $("#civView").classList.remove("hidden");
+  showToast("오늘의 지구 수집 기록이 업데이트되었습니다.");
+  await persistData();
+};
 
 /* 초기 실행 */
 initStorage();
