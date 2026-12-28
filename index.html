@@ -443,6 +443,244 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
   .squad-member.cats-btn{flex:1 1 0;min-width:0;max-width:27%;width:auto}
   .cheer-svg{width:100%;height:auto;display:block}
 }
+
+/* 외계인 손 체크리스트 페이지네이션 (< >) */
+.task-pagebar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:24px;
+  margin-top:12px;
+  padding-top:8px;
+}
+.alien-hand-btn{
+  background:none;
+  border:0;
+  padding:2px 6px;
+  display:grid;
+  place-items:center;
+  box-shadow:none;
+  transition:transform .16s ease,filter .16s ease,opacity .16s ease;
+}
+.alien-hand-btn:hover:not(:disabled){
+  transform:translateY(-2px) scale(1.08);
+  filter:brightness(1.18) drop-shadow(0 0 8px rgba(255,245,170,0.55));
+}
+.alien-hand-btn .tip-glow{opacity:.25;transition:opacity .12s ease}
+.alien-hand-btn:hover:not(:disabled) .tip-glow{opacity:.65}
+.alien-hand-btn.spark .tip-glow{animation:finger-spark .28s ease-out}
+.alien-hand-btn.spark{filter:brightness(1.85) drop-shadow(0 0 18px rgba(255,250,180,1))!important;transform:scale(1.1)!important}
+@keyframes finger-spark{
+  0%{opacity:.25;transform:scale(0.8)}
+  22%{opacity:1;transform:scale(2.4)}
+  100%{opacity:.25;transform:scale(1)}
+}
+.alien-hand-btn:active:not(:disabled){transform:scale(0.95)}
+.alien-hand-btn:disabled{opacity:.28;cursor:default;filter:grayscale(0.6)}
+
+/* 외계인 NO SIGNAL 빈 화면 */
+.no-signal{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.03) 0px,rgba(255,255,255,0.03) 1px,transparent 1px,transparent 3px),
+    radial-gradient(ellipse at 50% 50%,#1d2e22 0%,#0b140e 70%,#050907 100%);
+  color:#a8bd91;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.no-signal::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,72,184,0.08) 50%,transparent 100%);
+  animation:crt-scan 2.4s linear infinite;
+  pointer-events:none;
+}
+@keyframes crt-scan{
+  0%{transform:translateY(-100%)}
+  100%{transform:translateY(100%)}
+}
+.no-signal-title{
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2.2px;
+  color:#ff6fc4;
+  text-shadow:0 0 8px rgba(255,72,184,0.75);
+  animation:signal-blink 1.6s steps(2,start) infinite;
+}
+.no-signal-sub{
+  font-size:9px;
+  letter-spacing:1px;
+  color:#9bb08f;
+}
+@keyframes signal-blink{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
+
+.planet{cursor:pointer}
+.planet{overflow:hidden}
+.planet::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background-image: none;
+  background-size:200% 100%;
+  background-position:0% 50%;
+  opacity:0.9;
+  pointer-events:none;
+}
+.planet::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%, rgba(255,255,240,0.22) 0%, transparent 45%, rgba(5,10,9,0.68) 88%);
+  pointer-events:none;
+}
+.planet.spinning::before{animation:planet-globe-spin var(--spin-dur,1.8s) cubic-bezier(.22,.8,.35,1)}
+.planet.fly-away{
+  animation:planet-fly-away 0.58s cubic-bezier(.55,.05,.65,.2) forwards;
+  pointer-events:none;
+}
+.planet.fly-away::before{
+  animation:planet-globe-spin 0.16s linear infinite;
+}
+@keyframes planet-globe-spin{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+@keyframes planet-fly-away{
+  0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}
+  100%{transform:translate(460px,-340px) scale(0.04) rotate(720deg);opacity:0}
+}
+.plantbox{cursor:pointer}
+.water-alien{
+  position:absolute;
+  bottom:30px;
+  left:0;
+  width:96px;
+  height:152px;
+  z-index:30;
+  pointer-events:none;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,0.7));
+  transform:translateX(-120px);
+}
+.water-alien.walk-in{animation:water-walk-in 1.15s cubic-bezier(.22,.85,.36,1) forwards}
+.water-alien.watering{transform:translateX(var(--stop-x));animation:alien-tilt-pour 1.3s ease-in-out forwards}
+.water-alien.walk-out{animation:water-walk-out 1.15s cubic-bezier(.22,.85,.36,1) forwards}
+@keyframes water-walk-in{
+  0%{transform:translateX(-120px) translateY(0)}
+  33%{transform:translateX(calc(var(--stop-x) * 0.5)) translateY(-7px)}
+  66%{transform:translateX(calc(var(--stop-x) * 0.85)) translateY(0)}
+  100%{transform:translateX(var(--stop-x)) translateY(0)}
+}
+@keyframes alien-tilt-pour{
+  0%,100%{transform:translateX(var(--stop-x)) rotate(0deg)}
+  35%{transform:translateX(var(--stop-x)) rotate(15deg)}
+  70%{transform:translateX(var(--stop-x)) rotate(12deg)}
+}
+@keyframes water-walk-out{
+  0%{transform:translateX(var(--stop-x)) translateY(0)}
+  35%{transform:translateX(calc(var(--stop-x) + 180px)) translateY(-6px)}
+  70%{transform:translateX(calc(var(--stop-x) + 380px)) translateY(0)}
+  100%{transform:translateX(calc(var(--stop-x) + 640px)) translateY(-4px)}
+}
+.water-drop{
+  position:absolute;
+  width:6px;
+  height:10px;
+  border-radius:50% 50% 60% 60%;
+  background:radial-gradient(circle at 35% 30%,#e8fbff,#5ad1ff 70%,#1f88c9);
+  box-shadow:0 0 8px rgba(125,224,255,0.85);
+  pointer-events:none;
+  z-index:11;
+  animation:drop-fall .65s ease-in forwards;
+}
+@keyframes drop-fall{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(24px,125px) scale(0.7)}
+}
+.task-edit-input{
+  flex:1;
+  padding:6px 9px;
+  font-size:12.5px;
+}
+
+.alien-hand-btn{position:relative;overflow:visible}
+.hand-light{
+  position:absolute;
+  inset:-8px;
+  border-radius:999px;
+  background:radial-gradient(circle,rgba(255,250,190,0.95) 0%,rgba(255,72,184,0.45) 45%,transparent 72%);
+  opacity:0;
+  pointer-events:none;
+  transform:scale(0.6);
+}
+.alien-hand-btn.spark .hand-light{animation:hand-burst .28s ease-out}
+@keyframes hand-burst{
+  0%{opacity:0;transform:scale(0.5)}
+  20%{opacity:1;transform:scale(1.7)}
+  100%{opacity:0;transform:scale(2.0)}
+}
+.taskname{cursor:pointer;transition:color .15s}
+.taskname:hover{color:#ff8cd0}
+#swarmOverlay{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9992;
+  overflow:hidden;
+}
+.swarm-alien{
+  position:absolute;
+  width:56px;
+  height:76px;
+  opacity:0;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,0.65));
+  animation:swarm-pop var(--dur,2.1s) cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes swarm-pop{
+  0%{opacity:0;transform:translateY(42px) scale(0.35) rotate(var(--rot,-12deg))}
+  16%{opacity:1;transform:translateY(0) scale(1.08) rotate(calc(var(--rot,-12deg) * -0.5))}
+  48%{opacity:1;transform:translateY(-14px) scale(1) rotate(calc(var(--rot,-12deg) * 0.7))}
+  80%{opacity:0.96;transform:translateY(-6px) scale(1.04) rotate(0deg)}
+  100%{opacity:0;transform:translateY(-36px) scale(0.4) rotate(var(--rot,14deg))}
+}
+#swarmBanner{
+  position:fixed;
+  left:50%;
+  top:22%;
+  transform:translate(-50%,-50%) scale(0.75);
+  z-index:9997;
+  pointer-events:none;
+  padding:6px 12px;
+  background:none;
+  border:0;
+  color:#ff7ad0;
+  font-family:"Gungsuh","Batang",serif;
+  font-size:clamp(24px,5.6vw,44px);
+  font-weight:bold;
+  text-shadow:0 0 16px rgba(255,72,184,0.95),0 0 32px rgba(255,72,184,0.55),0 3px 12px #000;
+  opacity:0;
+  white-space:nowrap;
+}
+#swarmBanner.show{animation:swarm-banner-pop 2.15s ease-out forwards}
+@keyframes swarm-banner-pop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0.7)}
+  15%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+  30%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  82%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-65%) scale(1.12)}
+}
 </style>
 </head>
 <body>
@@ -496,7 +734,7 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
   </div>
 
   <!-- 작은 UFO: 3D 남성 인간 납치 -->
-  <div class="ufo small-ufo" id="ufoHuman" role="button" tabindex="0" aria-label="남성 인간 납치 UFO" style="top:43%;left:6%">
+  <div class="ufo small-ufo" id="ufoHuman" role="button" tabindex="0" aria-label="남성 인간 납치 UFO" style="top:31%;left:6%">
     <div class="ufo-beam"></div>
     <div class="abduct-target human-target">
       <svg viewBox="0 0 64 76" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -545,6 +783,33 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
 </div>
 
 <main class="wrap">
+  <!-- (2) 개체 성장 상태 -->
+  <section>
+    <div class="label">생체 표본 / 실시간 관찰</div>
+    <h2 class="gungsuh" style="font-size:25px;margin:8px 0 0">개체 성장 상태</h2>
+    <div class="plantbox" style="margin-top:14px">
+      <div class="label" style="position:absolute;top:13px;left:13px;z-index:2">표본 촬영 / 정면</div>
+      <div id="gardenheight" class="pink mono" style="position:absolute;top:13px;right:13px;z-index:2;font-size:12px">0.0m</div>
+      <div class="plant"><div id="stem" class="stem"><div id="leaves"></div><div id="pods"></div></div></div>
+      <div id="waterAlien" class="water-alien hidden" aria-hidden="true">
+        <svg viewBox="0 0 76 126" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="40" rx="15" ry="20" fill="#9fb08b" stroke="#263326" stroke-width="1.6"/>
+          <ellipse cx="20" cy="40" rx="4.5" ry="6.5" transform="rotate(-12 20 40)" fill="#0d1512"/>
+          <ellipse cx="33" cy="40" rx="4.5" ry="6.5" transform="rotate(12 33 40)" fill="#0d1512"/>
+          <path d="M20 60 L32 60 L38 112 L14 112 Z" fill="#6b8062" stroke="#263326" stroke-width="1.5"/>
+          <path d="M31 74 L52 68" stroke="#9fb08b" stroke-width="6" stroke-linecap="round"/>
+          <!-- 물뿌리개 -->
+          <rect x="47" y="54" width="18" height="17" rx="4" fill="#7ec8e3" stroke="#1e4454" stroke-width="1.4"/>
+          <path d="M64 60 L74 52 L74 63 L64 66 Z" fill="#b7ebff" stroke="#1e4454" stroke-width="1.2"/>
+          <path d="M49 57 Q41 57 41 65 Q41 70 48 70" fill="none" stroke="#7ec8e3" stroke-width="3.2"/>
+        </svg>
+      </div>
+      <div class="soil-bar"></div>
+      <div class="mono" style="position:absolute;bottom:8px;text-align:center;width:100%;font-size:9px;color:#d6decb">지구 토양 / 개체 BEAN-001</div>
+    </div>
+    <p class="label" style="line-height:1.8;margin-top:10px">측정 단위 : 미터 / 완료 과업 1건당 0.1m 생장 반영</p>
+  </section>
+
   <!-- (1) 지구정복일지 -->
   <section>
     <div class="row" style="align-items:flex-end">
@@ -564,6 +829,50 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
       </div>
       <div id="tasks"></div>
       <div id="empty" style="text-align:center;color:#859184;font-size:12px;padding:22px 0">기록된 활동 없음.</div>
+      <div id="taskPageBar" class="task-pagebar hidden">
+        <button id="taskPrevBtn" type="button" class="alien-hand-btn" aria-label="이전 페이지" title="이전 페이지">
+          <span class="hand-light" aria-hidden="true"></span>
+          <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg" style="transform:rotate(-62deg) scaleX(-1)">
+            <defs>
+              <radialGradient id="greyPalmL" cx="38%" cy="32%" r="78%">
+                <stop offset="0%" stop-color="#c8cbc3"/>
+                <stop offset="60%" stop-color="#989e95"/>
+                <stop offset="100%" stop-color="#6b7269"/>
+              </radialGradient>
+              <filter id="handGlowL" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M23 62 L24 44 C18 40, 14 34, 10 21 C8.5 16, 13.5 14, 15.5 19 L21 31 L25 8 C26 2.5, 32 2.5, 32.5 8 L33 29 L41 11 C43 6, 48.5 8, 46.5 13 L39 33 C42 36, 41 42, 37 45 L38 62 Z" fill="url(#greyPalmL)"/>
+            <ellipse cx="12.5" cy="17.5" rx="3.2" ry="3.8" fill="#d8cca9" opacity="0.45"/>
+            <ellipse cx="29" cy="6.5" rx="3.5" ry="4.2" fill="#d8cca9" opacity="0.55"/>
+            <ellipse cx="44" cy="10.5" rx="3.2" ry="3.8" fill="#d8cca9" opacity="0.45"/>
+            <circle class="tip-glow" cx="29" cy="6.5" r="7.5" fill="#fff7b8" filter="url(#handGlowL)"/>
+          </svg>
+        </button>
+        <button id="taskNextBtn" type="button" class="alien-hand-btn" aria-label="다음 페이지" title="다음 페이지">
+          <span class="hand-light" aria-hidden="true"></span>
+          <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg" style="transform:rotate(62deg)">
+            <defs>
+              <radialGradient id="greyPalmR" cx="38%" cy="32%" r="78%">
+                <stop offset="0%" stop-color="#c8cbc3"/>
+                <stop offset="60%" stop-color="#989e95"/>
+                <stop offset="100%" stop-color="#6b7269"/>
+              </radialGradient>
+              <filter id="handGlowR" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M23 62 L24 44 C18 40, 14 34, 10 21 C8.5 16, 13.5 14, 15.5 19 L21 31 L25 8 C26 2.5, 32 2.5, 32.5 8 L33 29 L41 11 C43 6, 48.5 8, 46.5 13 L39 33 C42 36, 41 42, 37 45 L38 62 Z" fill="url(#greyPalmR)"/>
+            <ellipse cx="12.5" cy="17.5" rx="3.2" ry="3.8" fill="#d8cca9" opacity="0.45"/>
+            <ellipse cx="29" cy="6.5" rx="3.5" ry="4.2" fill="#d8cca9" opacity="0.55"/>
+            <ellipse cx="44" cy="10.5" rx="3.2" ry="3.8" fill="#d8cca9" opacity="0.45"/>
+            <circle class="tip-glow" cx="29" cy="6.5" r="7.5" fill="#fff7b8" filter="url(#handGlowR)"/>
+          </svg>
+        </button>
+      </div>
       <div class="row" style="justify-content:flex-end;margin-top:8px">
         <button id="addtoggle" class="small">＋ 새 계획 기록</button>
       </div>
@@ -572,20 +881,6 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
         <button class="btn-main" type="submit">기록</button>
       </form>
     </div>
-  </section>
-
-  <!-- (2) 개체 성장 상태 -->
-  <section>
-    <div class="label">생체 표본 / 실시간 관찰</div>
-    <h2 class="gungsuh" style="font-size:25px;margin:8px 0 0">개체 성장 상태</h2>
-    <div class="plantbox" style="margin-top:14px">
-      <div class="label" style="position:absolute;top:13px;left:13px;z-index:2">표본 촬영 / 정면</div>
-      <div id="gardenheight" class="pink mono" style="position:absolute;top:13px;right:13px;z-index:2;font-size:12px">0.0m</div>
-      <div class="plant"><div id="stem" class="stem"><div id="leaves"></div><div id="pods"></div></div></div>
-      <div class="soil-bar"></div>
-      <div class="mono" style="position:absolute;bottom:8px;text-align:center;width:100%;font-size:9px;color:#d6decb">지구 토양 / 개체 BEAN-001</div>
-    </div>
-    <p class="label" style="line-height:1.8;margin-top:10px">측정 단위 : 미터 / 완료 과업 1건당 0.1m 생장 반영</p>
   </section>
 
   <!-- (3) 식물 관찰 일지 (콤팩트 흰 종이 표 양식) -->
@@ -634,8 +929,15 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
       </div>
 
       <div class="ws-box" style="margin-bottom:0">
-        <div class="ws-box-head">관찰한 내용 및 느낀 점</div>
+        <div class="ws-box-head" style="display:flex;justify-content:space-between;align-items:center">
+          <span>관찰한 내용 및 느낀 점</span>
+          <span style="display:inline-flex;gap:6px">
+            <button id="wsNoteEditBtn" type="button" class="small" style="padding:1px 6px;font-size:10px;color:#2c332d">수정</button>
+            <button id="wsNoteResetBtn" type="button" class="small hidden" style="padding:1px 6px;font-size:10px;color:#2c332d">자동문구</button>
+          </span>
+        </div>
         <div id="wsNotes" class="ws-notes"></div>
+        <textarea id="wsNotesEditor" class="hidden" style="width:100%;min-height:104px;border:0;padding:8px 10px;font-size:11.5px;line-height:26px;background:#ffffff;color:#1d221e;resize:vertical"></textarea>
       </div>
     </div>
     <div style="max-width:500px;margin:12px auto 0">
@@ -822,9 +1124,13 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
           <a id="civYtLink" href="#" target="_blank" rel="noopener noreferrer" class="label" style="color:#ff8cd0;text-decoration:none">유튜브에서 바로 열기 ↗</a>
         </div>
       </div>
-      <div id="civYtBox" style="width:100%;max-width:210px;aspect-ratio:16/9;background:#0a110d;border:1px solid #485b48;border-radius:4px;overflow:hidden;display:grid;place-items:center;justify-self:end">
-        <span id="civYtEmpty" class="label" style="padding:6px;text-align:center">등록된 음파 영상 없음</span>
-        <iframe id="civYtFrame" title="지구 음파 수집 재생기" style="display:none;width:100%;height:100%;border:0" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div id="civYtBox" style="width:100%;max-width:210px;aspect-ratio:16/9;background:#0b140e;border:1px solid #485b48;border-radius:4px;overflow:hidden;display:grid;place-items:center;justify-self:end;position:relative">
+        <div id="civYtEmpty" class="no-signal">
+          <div class="no-signal-title">NO SIGNAL</div>
+          <div class="no-signal-sub">지구 주파수 미수신</div>
+        </div>
+        <img id="civImgPreview" alt="수집 사진" style="display:none;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#0b140e;position:absolute;inset:0;cursor:pointer">
+        <iframe id="civYtFrame" title="지구 음파 수집 재생기" style="display:none;width:100%;height:100%;border:0;position:absolute;inset:0" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
     </div>
     <form id="civForm" class="hidden" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
@@ -832,6 +1138,24 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
       <input id="civSongInput" type="text" placeholder="오늘 수집한 지구 노래 한 줄 (예: Lamp - 몽환적인 지구인 주파수)">
       <input id="civQuoteInput" type="text" placeholder="오늘 채집한 한 줄 명언 (예: 생각보다 지구는 꽤 뻔뻔하다)">
       <input id="civYtInput" type="text" placeholder="유튜브 링크 또는 영상 ID (넣으면 오른쪽 네모에서 자동 재생)">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <label class="small" style="border:1px dashed #607052;padding:6px 10px;border-radius:4px;cursor:pointer;color:#dedecb">
+          📷 갤러리 사진 선택
+          <input id="civImgInput" type="file" accept="image/*" style="display:none">
+        </label>
+        <span id="civImgFileName" class="label" style="color:#a8bd91"></span>
+        <button id="civImgClearBtn" type="button" class="small hidden" style="color:#ff85c7">사진 지우기</button>
+      </div>
+      <div id="civPosWrap" class="hidden" style="background:#0c1410;border:1px solid #39483c;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:8px">
+        <div class="row" style="gap:10px">
+          <span class="label" style="color:#dedecb">사진 자름 위치 조절</span>
+          <span id="civPosValue" class="label" style="color:#ff8cd0">50%</span>
+        </div>
+        <input id="civPosRange" type="range" min="0" max="100" value="50" style="padding:0;accent-color:#ff48b8;cursor:pointer">
+        <div id="civPosBox" style="width:210px;max-width:100%;aspect-ratio:16/9;border:1px solid #485b48;border-radius:4px;overflow:hidden;position:relative;background:#0b140e">
+          <img id="civPosPreview" alt="위치 미리보기" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+        </div>
+      </div>
       <div class="row" style="justify-content:flex-end;gap:8px">
         <button id="civCancelBtn" type="button" class="small">취소</button>
         <button type="submit" class="btn-main">기록 저장</button>
@@ -848,6 +1172,8 @@ footer{text-align:center;padding:22px 0 40px;color:#788877;font-size:10px;line-h
 
 <!-- 축하 오버레이 -->
 <div id="celebrateOverlay"></div>
+<div id="swarmOverlay"></div>
+<div id="swarmBanner"></div>
 <div id="congratsText">축하합니다.</div>
 <div id="toast"></div>
 
@@ -899,12 +1225,17 @@ let civLog = {
   book: "『지구인 안내서』 — 2족 보행 생물의 커피 의존도 보고서",
   song: "카세트 테이프 #04 — 밤공기 진동수 일치 확인",
   quote: "아직은 인간인 척하는 중이지만, 토양은 합격.",
-  ytUrl: ""
+  ytUrl: "",
+  imgUrl: "",
+  imgPos: 50
 };
+let customWsNote = "";
 let savedPin = "";
 let isAdmin = false;
 let latestImage = "";
 let archivePage = 0;
+let taskPage = 0;
+const TASKS_PER_PAGE = 7;
 let searchQuery = "";
 let cloudDocRef = null;
 let currentUser = null;
@@ -927,12 +1258,16 @@ function loadLocal() {
       const data = JSON.parse(raw);
       tasks = Array.isArray(data.tasks) ? data.tasks : [];
       archive = Array.isArray(data.archive) ? data.archive : [];
-      if (data.civLog && typeof data.civLog === "object") {
+      customWsNote = typeof data.customWsNote === "string" ? data.customWsNote : "";
+      customWsNote = typeof data.customWsNote === "string" ? data.customWsNote : customWsNote;
+          if (data.civLog && typeof data.civLog === "object") {
         civLog = {
           book: String(data.civLog.book ?? civLog.book),
           song: String(data.civLog.song ?? civLog.song),
           quote: String(data.civLog.quote ?? civLog.quote),
-          ytUrl: String(data.civLog.ytUrl ?? civLog.ytUrl ?? "")
+          ytUrl: String(data.civLog.ytUrl ?? civLog.ytUrl ?? ""),
+          imgUrl: String(data.civLog.imgUrl ?? civLog.imgUrl ?? ""),
+          imgPos: Number.isFinite(Number(data.civLog.imgPos)) ? Math.max(0, Math.min(100, Number(data.civLog.imgPos))) : 50
         };
       }
     }
@@ -944,7 +1279,7 @@ function loadLocal() {
 
 function saveLocal(nextPin = savedPin) {
   try {
-    localStorage.setItem(LOCAL_KEY, JSON.stringify({ tasks, archive, civLog }));
+    localStorage.setItem(LOCAL_KEY, JSON.stringify({ tasks, archive, civLog, customWsNote }));
     if (nextPin) localStorage.setItem(PIN_KEY, nextPin);
   } catch (e) {
     console.warn("localStorage save failed:", e);
@@ -1000,12 +1335,16 @@ async function initStorage() {
           const data = snap.data() || {};
           tasks = Array.isArray(data.tasks) ? data.tasks : [];
           archive = Array.isArray(data.archive) ? data.archive : [];
+          customWsNote = typeof data.customWsNote === "string" ? data.customWsNote : "";
+      customWsNote = typeof data.customWsNote === "string" ? data.customWsNote : customWsNote;
           if (data.civLog && typeof data.civLog === "object") {
             civLog = {
               book: String(data.civLog.book ?? civLog.book),
               song: String(data.civLog.song ?? civLog.song),
               quote: String(data.civLog.quote ?? civLog.quote),
-              ytUrl: String(data.civLog.ytUrl ?? civLog.ytUrl ?? "")
+              ytUrl: String(data.civLog.ytUrl ?? civLog.ytUrl ?? ""),
+          imgUrl: String(data.civLog.imgUrl ?? civLog.imgUrl ?? ""),
+          imgPos: Number.isFinite(Number(data.civLog.imgPos)) ? Math.max(0, Math.min(100, Number(data.civLog.imgPos))) : 50
             };
           }
           saveLocal();
@@ -1039,6 +1378,7 @@ async function persistData() {
       tasks,
       archive,
       civLog,
+      customWsNote,
       updatedAt: Date.now()
     });
     statusEl.textContent = "● 실시간 저장 완료 (모든 방문자 동기화됨)";
@@ -1051,25 +1391,32 @@ async function persistData() {
 
 /* 3D 스타일 식물 렌더링 (메인 + 미니 프리뷰 공용) */
 function drawPlantInto(stemEl, leavesEl, podsEl, done) {
-  stemEl.style.height = (85 + done * 42) + "px";
+  const capped = Math.min(done, 12);
+  const stemH = Math.min(265, 76 + capped * 15);
+  stemEl.style.height = stemH + "px";
   leavesEl.innerHTML = "";
   podsEl.innerHTML = "";
-  const leafCount = Math.min(2 + done * 2, 18);
+  const leafCount = Math.min(2 + capped, 10);
   for (let i = 0; i < leafCount; i++) {
     const x = document.createElement("div");
     x.className = "leaf";
-    x.style.bottom = (24 + i * 17) + "px";
-    x.style.left = i % 2 === 0 ? "-28px" : "8px";
-    x.style.transform = i % 2 === 0 ? "rotate(35deg)" : "scaleX(-1) rotate(35deg)";
+    x.style.width = "48px";
+    x.style.height = "24px";
+    const ratio = leafCount === 1 ? 0.5 : i / (leafCount - 1);
+    x.style.bottom = Math.round(18 + ratio * (stemH - 42)) + "px";
+    x.style.left = i % 2 === 0 ? "-18px" : "4px";
+    x.style.transform = i % 2 === 0 ? "rotate(30deg)" : "scaleX(-1) rotate(30deg)";
     leavesEl.append(x);
   }
-  const podCount = Math.min(done, 12);
+  const podCount = Math.min(Math.floor(capped / 2), 6);
   for (let i = 0; i < podCount; i++) {
     const p = document.createElement("div");
     p.className = "pod";
-    p.style.bottom = (40 + Math.floor(i / 2) * 66) + "px";
-    p.style.left = i % 2 === 0 ? "-5px" : "45px";
-    p.style.transform = i % 2 === 0 ? "rotate(-35deg)" : "rotate(35deg)";
+    p.style.width = "30px";
+    p.style.height = "40px";
+    p.style.bottom = Math.round(36 + i * Math.max(24, (stemH - 70) / 6)) + "px";
+    p.style.left = i % 2 === 0 ? "-2px" : "30px";
+    p.style.transform = i % 2 === 0 ? "rotate(-28deg)" : "rotate(28deg)";
     podsEl.append(p);
   }
 }
@@ -1119,6 +1466,77 @@ function triggerEnergyToPlanet(originEl) {
     }
     requestAnimationFrame(step);
   }
+}
+
+/* 체크리스트 목표 클릭: 방문자도 볼 수 있는 외계인 우수수 이스터에그 */
+function triggerAlienSwarm(message, joyful) {
+  const overlay = $("#swarmOverlay");
+  const banner = $("#swarmBanner");
+  overlay.innerHTML = "";
+  const count = 34;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "swarm-alien";
+    const rot = (Math.random() * 44 - 22).toFixed(1) + "deg";
+    el.style.left = (Math.random() * 92 + 1) + "vw";
+    el.style.top = (Math.random() * 82 + 4) + "vh";
+    el.style.setProperty("--rot", rot);
+    el.style.setProperty("--dur", (1.65 + Math.random() * 0.85).toFixed(2) + "s");
+    el.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s";
+    const isAngry = !joyful && i % 3 === 0;
+    const gid = "sa3d_" + i;
+    const brows = isAngry
+      ? '<line x1="14" y1="18" x2="25" y2="23" stroke="#18201d" stroke-width="2.4" stroke-linecap="round"/><line x1="46" y1="18" x2="35" y2="23" stroke="#18201d" stroke-width="2.4" stroke-linecap="round"/>'
+      : '';
+    const cheeks = joyful
+      ? '<ellipse cx="14" cy="39" rx="5.5" ry="3.2" fill="#ff5ca8" opacity="0.88"/><ellipse cx="46" cy="39" rx="5.5" ry="3.2" fill="#ff5ca8" opacity="0.88"/>'
+      : '';
+    const mouth = joyful
+      ? '<path d="M23 41 Q30 47 37 41" fill="none" stroke="#1f2926" stroke-width="2" stroke-linecap="round"/>'
+      : (isAngry
+          ? '<path d="M24 44 Q30 39 36 44" fill="none" stroke="#1f2926" stroke-width="2" stroke-linecap="round"/>'
+          : '');
+    const arms = joyful
+      ? `<path d="M21 55 Q8 46 7 31" fill="none" stroke="url(#${gid}_skin)" stroke-width="5.2" stroke-linecap="round"/><path d="M39 55 Q52 46 53 31" fill="none" stroke="url(#${gid}_skin)" stroke-width="5.2" stroke-linecap="round"/><circle cx="7" cy="31" r="3" fill="url(#${gid}_skin)"/><circle cx="53" cy="31" r="3" fill="url(#${gid}_skin)"/>`
+      : (isAngry
+          ? `<path d="M21 55 Q9 58 6 43" fill="none" stroke="url(#${gid}_skin)" stroke-width="5.2" stroke-linecap="round"/><path d="M39 55 Q51 58 54 43" fill="none" stroke="url(#${gid}_skin)" stroke-width="5.2" stroke-linecap="round"/><circle cx="6" cy="43" r="3.4" fill="url(#${gid}_skin)"/><circle cx="54" cy="43" r="3.4" fill="url(#${gid}_skin)"/>`
+          : `<path d="M21 55 Q11 54 9 42" fill="none" stroke="url(#${gid}_skin)" stroke-width="5.2" stroke-linecap="round"/><path d="M39 55 Q49 54 51 42" fill="none" stroke="url(#${gid}_skin)" stroke-width="5.2" stroke-linecap="round"/><circle cx="9" cy="42" r="3.2" fill="url(#${gid}_skin)"/><circle cx="51" cy="42" r="3.2" fill="url(#${gid}_skin)"/>`);
+    el.innerHTML = `<svg viewBox="0 0 60 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="${gid}_skin" cx="38%" cy="26%" r="74%">
+          <stop offset="0%" stop-color="#e3e8e6"/>
+          <stop offset="58%" stop-color="#b4bcb9"/>
+          <stop offset="100%" stop-color="#7c8582"/>
+        </radialGradient>
+        <radialGradient id="${gid}_e" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#3f4745"/>
+          <stop offset="45%" stop-color="#0d1110"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </radialGradient>
+      </defs>
+      ${arms}
+      <rect x="26.5" y="46" width="7" height="8" rx="3" fill="url(#${gid}_skin)"/>
+      <path d="M20 53 Q30 50 40 53 L36 78 Q30 81 24 78 Z" fill="url(#${gid}_skin)"/>
+      <!-- 👽 이모지 스타일의 둥근 이마 + 뾰족한 턱 (콧구멍 없음) -->
+      <path d="M11 26 C11 10, 49 10, 49 26 C49 38, 37 48, 30 49 C23 48, 11 38, 11 26 Z" fill="url(#${gid}_skin)"/>
+      <ellipse cx="20.5" cy="30" rx="6.6" ry="9.2" transform="rotate(-24 20.5 30)" fill="url(#${gid}_e)"/>
+      <ellipse cx="39.5" cy="30" rx="6.6" ry="9.2" transform="rotate(24 39.5 30)" fill="url(#${gid}_e)"/>
+      <circle cx="18.2" cy="25.5" r="1.8" fill="#ffffff" opacity="0.88"/>
+      <circle cx="37.2" cy="25.5" r="1.8" fill="#ffffff" opacity="0.88"/>
+      ${brows}
+      ${cheeks}
+      ${mouth}
+    </svg>`;
+    overlay.append(el);
+  }
+  banner.textContent = message;
+  banner.classList.remove("show");
+  void banner.offsetWidth;
+  banner.classList.add("show");
+  setTimeout(() => {
+    overlay.innerHTML = "";
+    banner.classList.remove("show");
+  }, 2400);
 }
 
 /* 체크 완료 연출: 외계인 22명 축하 + '축하합니다.' (1.8초) */
@@ -1186,10 +1604,20 @@ function render() {
         : done < 8
           ? "줄기가 꽤 뻔뻔하게 올라오는 중. 지구 토양이 생각보다 쓸 만함."
           : "고도 생장 단계 진입. 외계인 일동이 흥미를 보이기 시작함.";
-  $("#wsNotes").innerHTML =
-    `· 현재 완료 과업 ${done}건 달성 (진행률 ${pct}%).<br>` +
-    `· ${comment}<br>` +
+  const autoNote =
+    `· 현재 완료 과업 ${done}건 달성 (진행률 ${pct}%).\n` +
+    `· ${comment}\n` +
     `· 담당자 박이빈(위장명) : 계속 기록 유지 바람.`;
+  const noteText = customWsNote || autoNote;
+  $("#wsNotes").innerHTML = noteText.replace(/\n/g, "<br>");
+  const editBtn = $("#wsNoteEditBtn");
+  const resetBtn = $("#wsNoteResetBtn");
+  if (editBtn) editBtn.style.display = isAdmin ? "inline-block" : "none";
+  if (resetBtn) resetBtn.classList.toggle("hidden", !(isAdmin && customWsNote));
+  if (!isAdmin) {
+    $("#wsNotesEditor").classList.add("hidden");
+    $("#wsNotes").classList.remove("hidden");
+  }
 
   const q = searchQuery.trim().toLowerCase();
   const visible = tasks
@@ -1197,12 +1625,24 @@ function render() {
     .filter(({ t }) => !q || String(t.name).toLowerCase().includes(q))
     .sort((a, b) => Number(Boolean(a.t.done)) - Number(Boolean(b.t.done)) || a.idx - b.idx);
 
+  const totalTaskPages = Math.max(1, Math.ceil(visible.length / TASKS_PER_PAGE));
+  if (taskPage >= totalTaskPages) taskPage = totalTaskPages - 1;
+  if (taskPage < 0) taskPage = 0;
+  const pageItems = visible.slice(taskPage * TASKS_PER_PAGE, taskPage * TASKS_PER_PAGE + TASKS_PER_PAGE);
+
+  const taskPageBar = $("#taskPageBar");
+  if (taskPageBar) {
+    taskPageBar.classList.toggle("hidden", totalTaskPages <= 1);
+    $("#taskPrevBtn").disabled = taskPage === 0;
+    $("#taskNextBtn").disabled = taskPage >= totalTaskPages - 1;
+  }
+
   const listEl = $("#tasks");
   listEl.innerHTML = "";
   $("#empty").style.display = visible.length ? "none" : "block";
   $("#empty").textContent = total === 0 ? "기록된 활동 없음." : "검색 결과 없음.";
 
-  visible.forEach(({ t, idx }) => {
+  pageItems.forEach(({ t, idx }) => {
     const row = document.createElement("div");
     row.className = "task" + (t.done ? " done" : "");
 
@@ -1229,10 +1669,52 @@ function render() {
     nameSpan.className = "taskname";
     nameSpan.style.flex = "1";
     nameSpan.textContent = t.name;
+    nameSpan.onclick = () => {
+      if (t.done) {
+        triggerAlienSwarm("곧 머지않았다 지구정복!!", true);
+      } else {
+        triggerAlienSwarm("지구정복 화이팅!!", false);
+      }
+    };
 
     row.append(btn, nameSpan);
 
     if (isAdmin) {
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "small";
+      edit.textContent = "수정";
+      edit.onclick = () => {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "task-edit-input";
+        input.value = t.name;
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "btn-main";
+        saveBtn.style.padding = "6px 10px";
+        saveBtn.style.fontSize = "11px";
+        saveBtn.textContent = "저장";
+        const commit = () => {
+          const nextName = input.value.trim();
+          if (nextName) {
+            tasks[idx].name = nextName;
+            render();
+            persistData();
+          } else {
+            render();
+          }
+        };
+        saveBtn.onclick = commit;
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); commit(); }
+          if (e.key === "Escape") render();
+        });
+        nameSpan.replaceWith(input);
+        edit.replaceWith(saveBtn);
+        input.focus();
+      };
+
       const del = document.createElement("button");
       del.type = "button";
       del.className = "small";
@@ -1242,7 +1724,7 @@ function render() {
         render();
         persistData();
       };
-      row.append(del);
+      row.append(edit, del);
     }
     listEl.append(row);
   });
@@ -1481,8 +1963,61 @@ function generateReportImage() {
 /* 이벤트 바인딩 */
 $("#searchtask").addEventListener("input", (e) => {
   searchQuery = e.target.value;
+  taskPage = 0;
   render();
 });
+
+function sparkHand(btn) {
+  btn.classList.remove("spark");
+  void btn.offsetWidth;
+  btn.classList.add("spark");
+  setTimeout(() => btn.classList.remove("spark"), 580);
+}
+$("#taskPrevBtn").onclick = () => {
+  sparkHand($("#taskPrevBtn"));
+  if (taskPage > 0) {
+    taskPage -= 1;
+    render();
+  }
+};
+$("#taskNextBtn").onclick = () => {
+  sparkHand($("#taskNextBtn"));
+  taskPage += 1;
+  render();
+};
+
+$("#wsNoteEditBtn").onclick = () => {
+  if (!isAdmin) {
+    showToast("열람 전용 모드입니다. 하단 '관리자 설정'에서 편집 권한을 열어주세요.");
+    return;
+  }
+  const editor = $("#wsNotesEditor");
+  const notesEl = $("#wsNotes");
+  if (editor.classList.contains("hidden")) {
+    editor.value = $("#wsNotes").innerText.trim();
+    notesEl.classList.add("hidden");
+    editor.classList.remove("hidden");
+    $("#wsNoteEditBtn").textContent = "저장";
+    editor.focus();
+  } else {
+    customWsNote = editor.value.trim();
+    notesEl.classList.remove("hidden");
+    editor.classList.add("hidden");
+    $("#wsNoteEditBtn").textContent = "수정";
+    render();
+    persistData();
+  }
+};
+
+$("#wsNoteResetBtn").onclick = () => {
+  if (!isAdmin) return;
+  customWsNote = "";
+  $("#wsNotesEditor").classList.add("hidden");
+  $("#wsNotes").classList.remove("hidden");
+  $("#wsNoteEditBtn").textContent = "수정";
+  render();
+  persistData();
+};
 
 $("#addtoggle").onclick = () => {
   if (!isAdmin) return;
@@ -1503,16 +2038,17 @@ $("#addform").onsubmit = (e) => {
 
 $("#capture").onclick = () => {
   const image = generateReportImage();
-  const done = tasks.filter((t) => t.done).length;
   const date = new Date().toLocaleDateString("ko-KR");
-  archive.unshift({ image, date, height: (done * 0.1).toFixed(1), done });
-  archivePage = 0;
-  renderArchive();
-  showToast("관찰 일지가 ARCHIVE에 발행되었습니다.");
   if (isAdmin) {
+    const done = tasks.filter((t) => t.done).length;
+    archive.unshift({ image, date, height: (done * 0.1).toFixed(1), done });
+    archivePage = 0;
+    renderArchive();
+    showToast("관찰 일지가 ARCHIVE에 발행되었습니다.");
     persistData();
   } else {
-    saveLocal();
+    const safeDate = String(date || "기록").replace(/[^0-9가-힣a-zA-Z_-]/g, "-");
+    downloadDataUrl(image, `콩-관찰일지-${safeDate}.png`);
   }
 };
 
@@ -1562,6 +2098,92 @@ function bindCheer(el, cls, ms) {
 bindCheer($("#cheerBtn"), "waving", 1750);
 bindCheer($("#trexBtn"), "cheering", 1550);
 bindCheer($("#catsBtn"), "cheering", 1500);
+
+/* 맨 위 행성 클릭 -> 자전 */
+const heroPlanet = $("#heroPlanet");
+if (heroPlanet) {
+  let planetSpinCount = 0;
+  let planetGone = false;
+  let spinTimer = null;
+  heroPlanet.addEventListener("click", () => {
+    if (planetGone) return;
+    planetSpinCount += 1;
+    const dur = Math.max(0.28, 1.8 - (planetSpinCount - 1) * 0.36);
+    heroPlanet.style.setProperty("--spin-dur", dur.toFixed(2) + "s");
+    heroPlanet.classList.remove("spinning");
+    void heroPlanet.offsetWidth;
+    heroPlanet.classList.add("spinning");
+    clearTimeout(spinTimer);
+    if (planetSpinCount >= 5) {
+      planetGone = true;
+      setTimeout(() => {
+        heroPlanet.classList.remove("spinning");
+        heroPlanet.classList.add("fly-away");
+      }, Math.round(dur * 420));
+      setTimeout(() => {
+        heroPlanet.style.visibility = "hidden";
+      }, Math.round(dur * 420) + 600);
+    } else {
+      spinTimer = setTimeout(() => heroPlanet.classList.remove("spinning"), Math.round(dur * 1000) + 80);
+    }
+  });
+}
+
+/* 콩 여러 번 클릭 -> 외계인 뚜벅뚜벅 걸어와서 물 주고 퇴장 (자막 없음) */
+let beanTapCount = 0;
+let wateringBusy = false;
+const plantBox = document.querySelector(".plantbox");
+if (plantBox) {
+  plantBox.addEventListener("click", () => {
+    if (wateringBusy) return;
+    beanTapCount += 1;
+    if (beanTapCount < 3) return;
+    beanTapCount = 0;
+    wateringBusy = true;
+    const alien = $("#waterAlien");
+    const boxW = plantBox.clientWidth || 500;
+    const stopX = Math.max(16, Math.round(boxW * 0.5 - 118));
+    alien.style.setProperty("--stop-x", stopX + "px");
+    alien.style.transform = "translateX(-120px)";
+    alien.classList.remove("hidden", "walk-in", "watering", "walk-out");
+    void alien.offsetWidth;
+    alien.style.transition = "transform 1.15s cubic-bezier(.22,.85,.36,1)";
+    alien.classList.add("walk-in");
+    requestAnimationFrame(() => {
+      alien.style.transform = `translateX(${stopX}px)`;
+    });
+
+    setTimeout(() => {
+      alien.classList.remove("walk-in");
+      alien.style.transition = "transform 0.35s ease";
+      alien.style.transform = `translateX(${stopX}px) rotate(14deg)`;
+      alien.classList.add("watering");
+      for (let i = 0; i < 14; i++) {
+        setTimeout(() => {
+          const drop = document.createElement("div");
+          drop.className = "water-drop";
+          drop.style.left = (stopX + 76 + (Math.random() * 12 - 6)) + "px";
+          drop.style.top = (plantBox.clientHeight - 135) + "px";
+          plantBox.append(drop);
+          setTimeout(() => drop.remove(), 700);
+        }, i * 95);
+      }
+    }, 1180);
+
+    setTimeout(() => {
+      alien.classList.remove("watering");
+      alien.style.transition = "transform 1.15s cubic-bezier(.22,.85,.36,1)";
+      alien.style.transform = `translateX(${boxW + 60}px) rotate(0deg)`;
+      alien.classList.add("walk-out");
+    }, 2520);
+
+    setTimeout(() => {
+      alien.classList.remove("walk-out");
+      alien.classList.add("hidden");
+      wateringBusy = false;
+    }, 3700);
+  });
+}
 
 /* 관리자 PIN 모달 전환 */
 function openAdminModal() {
@@ -1652,6 +2274,24 @@ function extractYouTubeId(input) {
   return m ? m[1] : "";
 }
 
+let pendingCivImg = "";
+let pendingCivPos = 50;
+function syncCivPosUI() {
+  const wrap = $("#civPosWrap");
+  const range = $("#civPosRange");
+  const val = $("#civPosValue");
+  const prev = $("#civPosPreview");
+  if (!wrap || !range || !val || !prev) return;
+  if (!pendingCivImg) {
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+  range.value = String(pendingCivPos);
+  val.textContent = `${pendingCivPos}%`;
+  prev.src = pendingCivImg;
+  prev.style.objectPosition = `50% ${pendingCivPos}%`;
+}
 function renderCivLog() {
   $("#civBookText").textContent = civLog.book || "아직 기록 없음";
   $("#civSongText").textContent = civLog.song || "아직 기록 없음";
@@ -1659,12 +2299,29 @@ function renderCivLog() {
 
   const ytId = extractYouTubeId(civLog.ytUrl);
   const frame = $("#civYtFrame");
+  const imgEl = $("#civImgPreview");
   const empty = $("#civYtEmpty");
   const linkWrap = $("#civYtLinkWrap");
   const linkEl = $("#civYtLink");
 
-  if (ytId) {
-    const nextSrc = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&playsinline=1&rel=0`;
+  if (civLog.imgUrl) {
+    frame.dataset.ytId = "";
+    frame.removeAttribute("src");
+    frame.style.display = "none";
+    const pos = Number.isFinite(Number(civLog.imgPos)) ? civLog.imgPos : 50;
+    imgEl.src = civLog.imgUrl;
+    imgEl.style.objectPosition = `50% ${pos}%`;
+    imgEl.style.display = "block";
+    empty.style.display = "none";
+    if (ytId) {
+      linkEl.href = `https://youtu.be/${ytId}`;
+      linkWrap.classList.remove("hidden");
+    } else {
+      linkWrap.classList.add("hidden");
+    }
+  } else if (ytId) {
+    imgEl.style.display = "none";
+    const nextSrc = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${ytId}&modestbranding=1`;
     if (frame.dataset.ytId !== ytId) {
       frame.dataset.ytId = ytId;
       frame.src = nextSrc;
@@ -1677,7 +2334,8 @@ function renderCivLog() {
     frame.dataset.ytId = "";
     frame.removeAttribute("src");
     frame.style.display = "none";
-    empty.style.display = "block";
+    imgEl.style.display = "none";
+    empty.style.display = "flex";
     linkWrap.classList.add("hidden");
   }
 
@@ -1697,6 +2355,12 @@ $("#civEditBtn").onclick = () => {
   $("#civSongInput").value = civLog.song || "";
   $("#civQuoteInput").value = civLog.quote || "";
   $("#civYtInput").value = civLog.ytUrl || "";
+  pendingCivImg = civLog.imgUrl || "";
+  pendingCivPos = Number.isFinite(Number(civLog.imgPos)) ? civLog.imgPos : 50;
+  $("#civImgInput").value = "";
+  $("#civImgFileName").textContent = pendingCivImg ? "저장된 사진 있음" : "";
+  $("#civImgClearBtn").classList.toggle("hidden", !pendingCivImg);
+  syncCivPosUI();
   $("#civView").classList.add("hidden");
   $("#civForm").classList.remove("hidden");
   $("#civBookInput").focus();
@@ -1723,13 +2387,57 @@ $("#civForm").onsubmit = async (e) => {
     book: $("#civBookInput").value.trim() || "기록 없음",
     song: $("#civSongInput").value.trim() || "기록 없음",
     quote: $("#civQuoteInput").value.trim() || "기록 없음",
-    ytUrl: ytId ? `https://www.youtube.com/watch?v=${ytId}` : ""
+    ytUrl: ytId ? `https://www.youtube.com/watch?v=${ytId}` : "",
+    imgUrl: pendingCivImg || "",
+    imgPos: pendingCivPos
   };
   renderCivLog();
   $("#civForm").classList.add("hidden");
   $("#civView").classList.remove("hidden");
   showToast("오늘의 지구 수집 기록이 업데이트되었습니다.");
   await persistData();
+};
+
+
+$("#civImgPreview").onclick = () => {
+  if (!civLog.imgUrl) return;
+  $("#imgModalSrc").src = civLog.imgUrl;
+  $("#imgModal").classList.remove("hidden");
+};
+$("#civImgClearBtn").onclick = () => {
+  pendingCivImg = "";
+  pendingCivPos = 50;
+  $("#civImgInput").value = "";
+  $("#civImgFileName").textContent = "";
+  $("#civImgClearBtn").classList.add("hidden");
+  syncCivPosUI();
+};
+$("#civPosRange").oninput = (e) => {
+  pendingCivPos = Number(e.target.value) || 50;
+  syncCivPosUI();
+};
+$("#civImgInput").onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 720;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      pendingCivImg = canvas.toDataURL("image/jpeg", 0.78);
+      $("#civImgFileName").textContent = file.name;
+      $("#civImgClearBtn").classList.remove("hidden");
+      pendingCivPos = 50;
+      syncCivPosUI();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
 };
 
 /* 초기 실행 */
